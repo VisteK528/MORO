@@ -1,0 +1,24 @@
+\chapter{Struktura kinematyczna robota i parametry DH}
+
+Parametry kinematyczne robota opisano w zmodyfikowanej notacji Denavita--Hartenberga (tab. \ref{tab:dh}).
+Ostatni wiersz opisuje przesunięcie punktu TCP względem układu nadgarstka.
+
+\begin{table}[H]
+    \centering
+    \caption{Zmodyfikowane parametry Denavita--Hartenberga}
+    \label{tab:dh}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $i$ & $\alpha_{i-1}$ & $a_{i-1}$ & $\theta_i$ & $d_i$ \\
+        \hline
+        1 & $0$ & $0$ & $\theta_1$ & $0$ \\
+        2 & $\frac{\pi}{2}$ & $a_1$ & $\theta_2 + \frac{\pi}{2}$ & $0$ \\
+        3 & $0$ & $a_2$ & $\theta_3$ & $0$ \\
+        4 & $\frac{\pi}{2}$ & $0$ & $\theta_4$ & $d_4$ \\
+        5 & $-\frac{\pi}{2}$ & $0$ & $\theta_5$ & $0$ \\
+        6 & $\frac{\pi}{2}$ & $0$ & $\theta_6$ & $0$ \\
+        7 (TCP) & $0$ & $0$ & $0$ & $d_7$ \\
+        \hline
+    \end{tabular}
+\end{table}

@@ -1,0 +1,12 @@
+services:
+  latex:
+    image: texlive/texlive@sha256:7334b00bf8e7a0996f7ddd65482363aaf7711d372e569f3ea78509619e3083ff
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    environment:
+      # latexmk chce pisać do $HOME
+      HOME: /tmp
+    # ustawienia (pdf, main.tex, flagi) są w .latexmkrc
+    command: latexmk
