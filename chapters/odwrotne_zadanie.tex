@@ -1,2 +1,404 @@
 \chapter{Odwrotne zadanie kinematyki}
-% TODO
+
+Odwrotne zadanie kinematyki polega na wyznaczeniu współrzędnych złączowych $\theta_1, \ldots, \theta_6$
+dla zadanej pozy narzędzia
+\begin{equation}
+    {}^0_7\mathcal{T}_d = \begin{bmatrix} R & \mathbf{p}_{07} \\ \mathbf{0}^T & 1 \end{bmatrix},
+    \qquad
+    R = \begin{bmatrix}
+        r_{11} & r_{12} & r_{13} \\
+        r_{21} & r_{22} & r_{23} \\
+        r_{31} & r_{32} & r_{33}
+    \end{bmatrix},
+\end{equation}
+gdzie $R$ jest zadaną orientacją, a $\mathbf{p}_{07}$ zadanym położeniem punktu TCP. Macierz
+${}^6_7\mathcal{T}$ opisuje wyłącznie przesunięcie o $d_7$ wzdłuż osi $z_6$, więc zadana poza
+nadgarstka ma tę samą orientację:
+\begin{equation}
+    {}^0_6\mathcal{T}_d = {}^0_7\mathcal{T}_d \left({}^6_7\mathcal{T}\right)^{-1} = \begin{bmatrix}
+        r_{11} & r_{12} & r_{13} & p_x \\
+        r_{21} & r_{22} & r_{23} & p_y \\
+        r_{31} & r_{32} & r_{33} & p_z \\
+        0 & 0 & 0 & 1
+    \end{bmatrix},
+    \qquad
+    \mathbf{p} = \mathbf{p}_{07} - d_7 \begin{bmatrix} r_{13} \\ r_{23} \\ r_{33} \end{bmatrix},
+    \label{eq:T06d}
+\end{equation}
+gdzie $\mathbf{p} = [p_x \;\, p_y \;\, p_z]^T$ jest położeniem środka nadgarstka. Wszystkie elementy
+${}^0_6\mathcal{T}_d$ są stałymi. Poszukiwane są kąty, dla których ${}^0_6\mathcal{T} = {}^0_6\mathcal{T}_d$,
+gdzie ${}^0_6\mathcal{T}$ jest dane wzorem \eqref{eq:T06}. Pierwszym krokiem jest pomnożenie obu stron
+tego równania lewostronnie przez odwrotność macierzy ${}^0_1\mathcal{T}$:
+\begin{equation}
+    \left({}^0_1\mathcal{T}\right)^{-1}\;{}^0_6\mathcal{T}_d = {}^1_6\mathcal{T}.
+\end{equation}
+
+Macierz ${}^0_1\mathcal{T}$ opisuje wyłącznie obrót wokół osi $z_0$, bez przesunięcia. Dla macierzy jednorodnej
+zachodzi
+\begin{equation}
+    \begin{bmatrix} R & \mathbf{p} \\ \mathbf{0}^T & 1 \end{bmatrix}^{-1}
+    = \begin{bmatrix} R^T & -R^T\mathbf{p} \\ \mathbf{0}^T & 1 \end{bmatrix},
+    \label{eq:Tinv}
+\end{equation}
+a ponieważ $\mathbf{p} = \mathbf{0}$, odwrotność sprowadza się do transpozycji macierzy rotacji:
+\begin{equation}
+    \left({}^0_1\mathcal{T}\right)^{-1} = {}^1_0\mathcal{T} = \begin{bmatrix}
+        c_1 & s_1 & 0 & 0 \\
+        -s_1 & c_1 & 0 & 0 \\
+        0 & 0 & 1 & 0 \\
+        0 & 0 & 0 & 1
+    \end{bmatrix}.
+    \label{eq:T10}
+\end{equation}
+
+Prawą stronę równania stanowi iloczyn macierzy członów od drugiego do szóstego:
+\begin{equation}
+    {}^1_6\mathcal{T} = {}^1_2\mathcal{T}\;{}^2_3\mathcal{T}\;{}^3_4\mathcal{T}\;{}^4_5\mathcal{T}\;{}^5_6\mathcal{T} = \begin{bmatrix}
+        t_{11} & t_{12} & t_{13} & t_{14} \\
+        t_{21} & t_{22} & t_{23} & t_{24} \\
+        t_{31} & t_{32} & t_{33} & t_{34} \\
+        0 & 0 & 0 & 1
+    \end{bmatrix},
+    \label{eq:T16}
+\end{equation}
+gdzie
+\begin{align}
+    t_{11} &= -(c_{23} s_5 + s_{23} c_4 c_5) c_6 + s_{23} s_4 s_6, \\
+    t_{12} &= (c_{23} s_5 + s_{23} c_4 c_5) s_6 + s_{23} s_4 c_6, \\
+    t_{13} &= c_{23} c_5 - s_{23} c_4 s_5, \\
+    t_{14} &= a_1 - a_2 s_2 + d_4 c_{23}, \\[4pt]
+    t_{21} &= -(s_4 c_5 c_6 + c_4 s_6), \\
+    t_{22} &= s_4 c_5 s_6 - c_4 c_6, \\
+    t_{23} &= -s_4 s_5, \\
+    t_{24} &= 0, \\[4pt]
+    t_{31} &= (c_{23} c_4 c_5 - s_{23} s_5) c_6 - c_{23} s_4 s_6, \\
+    t_{32} &= -(c_{23} c_4 c_5 - s_{23} s_5) s_6 - c_{23} s_4 c_6, \\
+    t_{33} &= c_{23} c_4 s_5 + s_{23} c_5, \\
+    t_{34} &= a_2 c_2 + d_4 s_{23}.
+\end{align}
+Trzeci wiersz ${}^1_6\mathcal{T}$ pokrywa się z trzecim wierszem ${}^0_6\mathcal{T}$, ponieważ obrót wokół osi $z_0$ nie
+zmienia współrzędnych $z$. Element $t_{24}$ jest równy zeru, a więc nie zależy od żadnej
+ze współrzędnych złączowych.
+
+\section{Wyznaczenie $\theta_1$}
+
+Elementy lewej strony równania są znane, ponieważ macierz ${}^0_6\mathcal{T}_d$ jest zadana
+(wzór \eqref{eq:T06d}). Porównując elementy $(2,4)$ obu stron równania, tj. iloczyn drugiego wiersza
+${}^1_0\mathcal{T}$ (wzór \eqref{eq:T10}) i ostatniej kolumny ${}^0_6\mathcal{T}_d$ oraz element $t_{24}$ macierzy
+${}^1_6\mathcal{T}$ (wzór \eqref{eq:T16}), otrzymuje się
+\begin{equation}
+    -s_1 p_x + c_1 p_y = 0.
+    \label{eq:theta1_base}
+\end{equation}
+
+Wektor $[p_x \;\, p_y]^T$ zapisuje się we współrzędnych biegunowych:
+\begin{equation}
+    p_x = \rho\cos\varphi, \qquad p_y = \rho\sin\varphi, \qquad
+    \rho = \sqrt{p_x^2 + p_y^2}, \qquad \varphi = \operatorname{atan2}(p_y, p_x).
+\end{equation}
+Po podstawieniu do \eqref{eq:theta1_base} i skorzystaniu ze wzoru na sinus różnicy kątów:
+\begin{equation}
+    -s_1 \rho\cos\varphi + c_1 \rho\sin\varphi = \rho\sin(\varphi - \theta_1) = 0.
+\end{equation}
+Dla $\rho \neq 0$ warunek sprowadza się do $\sin(\varphi - \theta_1) = 0$, czyli
+$\theta_1 = \varphi + k\pi$. W przedziale jednego obrotu istnieją zatem dwa rozwiązania:
+\begin{equation}
+    \theta_1 = \operatorname{atan2}(p_y, p_x)
+    \qquad \text{lub} \qquad
+    \theta_1 = \operatorname{atan2}(p_y, p_x) + \pi.
+    \label{eq:theta1}
+\end{equation}
+Pierwsze rozwiązanie odpowiada konfiguracji, w której środek nadgarstka znajduje się przed osią
+złącza~1, drugie -- konfiguracji z ramieniem przechylonym do tyłu. Dla $\rho = 0$ (środek nadgarstka
+na osi $z_0$) równanie \eqref{eq:theta1_base} jest spełnione dla dowolnego $\theta_1$ -- jest to
+konfiguracja osobliwa.
+
+\section{Wyznaczenie $\theta_2$ oraz $\theta_3$}
+
+Przy znanym już $\theta_1$ obie strony równania ${}^0_2\mathcal{T}\;{}^2_6\mathcal{T} = {}^0_6\mathcal{T}_d$ mnoży się lewostronnie
+przez odwrotność macierzy ${}^0_2\mathcal{T}$:
+\begin{equation}
+    \left({}^0_2\mathcal{T}\right)^{-1}\;{}^0_6\mathcal{T}_d = {}^2_6\mathcal{T}.
+\end{equation}
+Macierz transformacji dwóch pierwszych członów wynosi
+\begin{equation}
+    {}^0_2\mathcal{T} = {}^0_1\mathcal{T}\;{}^1_2\mathcal{T} = \begin{bmatrix}
+        -c_1 s_2 & -c_1 c_2 & s_1 & a_1 c_1 \\
+        -s_1 s_2 & -s_1 c_2 & -c_1 & a_1 s_1 \\
+        c_2 & -s_2 & 0 & 0 \\
+        0 & 0 & 0 & 1
+    \end{bmatrix}.
+\end{equation}
+W przeciwieństwie do ${}^0_1\mathcal{T}$ macierz ta zawiera przesunięcie
+$\mathbf{p} = [a_1 c_1 \;\, a_1 s_1 \;\, 0]^T$, więc zgodnie ze wzorem \eqref{eq:Tinv} oprócz transpozycji
+rotacji należy wyznaczyć wektor
+\begin{equation}
+    -R^T\mathbf{p} = -\begin{bmatrix}
+        -c_1 s_2 & -s_1 s_2 & c_2 \\
+        -c_1 c_2 & -s_1 c_2 & -s_2 \\
+        s_1 & -c_1 & 0
+    \end{bmatrix}
+    \begin{bmatrix} a_1 c_1 \\ a_1 s_1 \\ 0 \end{bmatrix}
+    = \begin{bmatrix} a_1 s_2 \\ a_1 c_2 \\ 0 \end{bmatrix}.
+\end{equation}
+Stąd
+\begin{equation}
+    \left({}^0_2\mathcal{T}\right)^{-1} = {}^2_0\mathcal{T} = \begin{bmatrix}
+        -c_1 s_2 & -s_1 s_2 & c_2 & a_1 s_2 \\
+        -c_1 c_2 & -s_1 c_2 & -s_2 & a_1 c_2 \\
+        s_1 & -c_1 & 0 & 0 \\
+        0 & 0 & 0 & 1
+    \end{bmatrix}.
+    \label{eq:T20}
+\end{equation}
+
+Prawą stronę równania stanowi iloczyn macierzy członów od trzeciego do szóstego:
+\begin{equation}
+    {}^2_6\mathcal{T} = {}^2_3\mathcal{T}\;{}^3_4\mathcal{T}\;{}^4_5\mathcal{T}\;{}^5_6\mathcal{T} = \begin{bmatrix}
+        u_{11} & u_{12} & u_{13} & u_{14} \\
+        u_{21} & u_{22} & u_{23} & u_{24} \\
+        u_{31} & u_{32} & u_{33} & u_{34} \\
+        0 & 0 & 0 & 1
+    \end{bmatrix},
+    \label{eq:T26}
+\end{equation}
+gdzie
+\begin{align}
+    u_{11} &= (c_3 c_4 c_5 - s_3 s_5) c_6 - c_3 s_4 s_6, \\
+    u_{12} &= -(c_3 c_4 c_5 - s_3 s_5) s_6 - c_3 s_4 c_6, \\
+    u_{13} &= c_3 c_4 s_5 + s_3 c_5, \\
+    u_{14} &= a_2 + d_4 s_3, \\[4pt]
+    u_{21} &= (s_3 c_4 c_5 + c_3 s_5) c_6 - s_3 s_4 s_6, \\
+    u_{22} &= -(s_3 c_4 c_5 + c_3 s_5) s_6 - s_3 s_4 c_6, \\
+    u_{23} &= s_3 c_4 s_5 - c_3 c_5, \\
+    u_{24} &= -d_4 c_3, \\[4pt]
+    u_{31} &= s_4 c_5 c_6 + c_4 s_6, \\
+    u_{32} &= -s_4 c_5 s_6 + c_4 c_6, \\
+    u_{33} &= s_4 s_5, \\
+    u_{34} &= 0.
+\end{align}
+
+Kąt $\theta_2$ wyznacza się z kolumny położenia. Porównując elementy $(1,4)$ i $(2,4)$ obu stron
+równania, tj. iloczyny pierwszego i drugiego wiersza ${}^2_0\mathcal{T}$ (wzór \eqref{eq:T20}) z ostatnią
+kolumną ${}^0_6\mathcal{T}_d$ oraz elementy $u_{14}$ i $u_{24}$ macierzy ${}^2_6\mathcal{T}$ (wzór \eqref{eq:T26}), otrzymuje się
+\begin{align}
+    -c_1 s_2 p_x - s_1 s_2 p_y + c_2 p_z + a_1 s_2 &= a_2 + d_4 s_3, \\
+    -c_1 c_2 p_x - s_1 c_2 p_y - s_2 p_z + a_1 c_2 &= -d_4 c_3.
+\end{align}
+Ponieważ $\theta_1$ jest już znane, wprowadza się znaną wielkość
+\begin{equation}
+    k = c_1 p_x + s_1 p_y - a_1,
+\end{equation}
+po czym, przenosząc wyrazy zależne od $\theta_3$ na prawą stronę, otrzymuje się układ
+\begin{align}
+    p_z c_2 - k s_2 - a_2 &= d_4 s_3, \label{eq:theta23_a} \\
+    k c_2 + p_z s_2 &= d_4 c_3. \label{eq:theta23_b}
+\end{align}
+Układ zawiera dwie niewiadome, przy czym $\theta_3$ występuje wyłącznie w parze $(s_3, c_3)$ pomnożonej
+przez $d_4$. Po podniesieniu obu równań do kwadratu i dodaniu stronami prawa strona przyjmuje postać
+$d_4^2 (s_3^2 + c_3^2) = d_4^2$, a więc $\theta_3$ zostaje wyeliminowane. Oznaczając
+\begin{equation}
+    X = p_z c_2 - k s_2, \qquad Y = k c_2 + p_z s_2,
+\end{equation}
+można zauważyć, że $[X \;\, Y]^T$ jest wektorem $[p_z \;\, k]^T$ obróconym o kąt $\theta_2$, więc
+$X^2 + Y^2 = p_z^2 + k^2$. Stąd
+\begin{equation}
+    (X - a_2)^2 + Y^2 = p_z^2 + k^2 - 2 a_2 X + a_2^2 = d_4^2,
+\end{equation}
+czyli
+\begin{equation}
+    p_z c_2 - k s_2 = C, \qquad C = \frac{k^2 + p_z^2 + a_2^2 - d_4^2}{2 a_2}.
+    \label{eq:theta2_base}
+\end{equation}
+
+Równanie \eqref{eq:theta2_base} rozwiązuje się analogicznie jak w przypadku $\theta_1$. Współczynniki
+zapisuje się we współrzędnych biegunowych:
+\begin{equation}
+    p_z = \rho_2 \cos\varphi_2, \qquad -k = \rho_2 \sin\varphi_2, \qquad
+    \rho_2 = \sqrt{p_z^2 + k^2}, \qquad \varphi_2 = \operatorname{atan2}(-k, p_z),
+\end{equation}
+co po skorzystaniu ze wzoru na cosinus różnicy kątów daje
+\begin{equation}
+    \rho_2 \cos\varphi_2 \, c_2 + \rho_2 \sin\varphi_2 \, s_2 = \rho_2 \cos(\theta_2 - \varphi_2) = C.
+\end{equation}
+Dla $\cos(\theta_2 - \varphi_2) = C / \rho_2$ odpowiadający mu sinus wynosi
+$\pm\sqrt{1 - C^2/\rho_2^2}$, stąd
+\begin{equation}
+    \theta_2 = \operatorname{atan2}(-k, p_z) \pm \operatorname{atan2}\left(\sqrt{\rho_2^2 - C^2},\; C\right).
+    \label{eq:theta2}
+\end{equation}
+
+Interpretacja geometryczna eliminacji $\theta_3$ jest następująca: złącze~3 znajduje się w odległości
+$a_2$ od złącza~2, a środek nadgarstka w odległości $d_4$ od złącza~3, więc niezależnie od $\theta_3$
+środek nadgarstka leży na okręgu o promieniu $d_4$ wokół złącza~3. Dwa znaki we wzorze
+\eqref{eq:theta2} odpowiadają dwóm konfiguracjom ramienia (łokieć w górze i łokieć w dole) osiągającym
+ten sam punkt. Rozwiązanie istnieje tylko dla $|C| \leq \rho_2$; w przeciwnym razie zadany punkt
+znajduje się poza przestrzenią roboczą manipulatora. Dla $|C| = \rho_2$ oba rozwiązania pokrywają się
+(ramię całkowicie wyprostowane lub złożone).
+
+Po wyznaczeniu $\theta_2$ lewe strony równań \eqref{eq:theta23_a} i \eqref{eq:theta23_b} są znane.
+Oznaczając je
+\begin{equation}
+    x_3 = k c_2 + p_z s_2, \qquad y_3 = p_z c_2 - k s_2 - a_2,
+\end{equation}
+otrzymuje się
+\begin{equation}
+    x_3 = d_4 \cos\theta_3, \qquad y_3 = d_4 \sin\theta_3,
+\end{equation}
+czyli zapis biegunowy punktu $(x_3, y_3)$ o promieniu $d_4$ i kącie $\theta_3$. Stąd
+\begin{equation}
+    \theta_3 = \operatorname{atan2}\left(p_z c_2 - k s_2 - a_2,\; k c_2 + p_z s_2\right).
+    \label{eq:theta3}
+\end{equation}
+Ponieważ znane są zarówno cosinus, jak i sinus kąta, każdej z dwóch wartości $\theta_2$ odpowiada
+dokładnie jedna wartość $\theta_3$. Wyznaczenie $\theta_3$ z samego równania dla cosinusa za pomocą
+funkcji $\arccos$ nie jest wystarczające, ponieważ zwraca ona wartości wyłącznie z przedziału
+$[0, \pi]$ i traci informację o znaku kąta.
+
+\section{Wyznaczenie $\theta_4$, $\theta_5$ oraz $\theta_6$}
+
+Po wyznaczeniu $\theta_1$, $\theta_2$ i $\theta_3$ znana jest transformacja ramienia ${}^0_3\mathcal{T}$, więc
+obie strony równania ${}^0_3\mathcal{T}\;{}^3_6\mathcal{T} = {}^0_6\mathcal{T}_d$ mnoży się lewostronnie przez jej odwrotność:
+\begin{equation}
+    \left({}^0_1\mathcal{T}\;{}^1_2\mathcal{T}\;{}^2_3\mathcal{T}\right)^{-1}\;{}^0_6\mathcal{T}_d = \left({}^0_3\mathcal{T}\right)^{-1}\;{}^0_6\mathcal{T}_d = {}^3_6\mathcal{T}.
+    \label{eq:wrist}
+\end{equation}
+Macierz ${}^0_3\mathcal{T}$ wyznaczono w rozdziale dotyczącym prostego zadania kinematyki
+(wzór \eqref{eq:T03}). Jej część translacyjna wynosi
+$\mathbf{p} = [c_1(a_1 - a_2 s_2) \;\, s_1(a_1 - a_2 s_2) \;\, a_2 c_2]^T$, więc zgodnie ze wzorem
+\eqref{eq:Tinv}
+\begin{equation}
+    -R^T\mathbf{p} = -\begin{bmatrix}
+        -c_1 s_{23} & -s_1 s_{23} & c_{23} \\
+        -c_1 c_{23} & -s_1 c_{23} & -s_{23} \\
+        s_1 & -c_1 & 0
+    \end{bmatrix}
+    \begin{bmatrix} c_1(a_1 - a_2 s_2) \\ s_1(a_1 - a_2 s_2) \\ a_2 c_2 \end{bmatrix}
+    = \begin{bmatrix} a_1 s_{23} - a_2 c_3 \\ a_1 c_{23} + a_2 s_3 \\ 0 \end{bmatrix},
+\end{equation}
+gdzie skorzystano z tożsamości $c_2 c_{23} + s_2 s_{23} = c_3$ oraz $s_2 c_{23} - c_2 s_{23} = -s_3$. Stąd
+\begin{equation}
+    \left({}^0_3\mathcal{T}\right)^{-1} = {}^3_0\mathcal{T} = \begin{bmatrix}
+        -c_1 s_{23} & -s_1 s_{23} & c_{23} & a_1 s_{23} - a_2 c_3 \\
+        -c_1 c_{23} & -s_1 c_{23} & -s_{23} & a_1 c_{23} + a_2 s_3 \\
+        s_1 & -c_1 & 0 & 0 \\
+        0 & 0 & 0 & 1
+    \end{bmatrix}.
+    \label{eq:T30}
+\end{equation}
+
+Prawą stronę równania \eqref{eq:wrist} stanowi macierz nadgarstka (wzór \eqref{eq:T36}):
+\begin{equation}
+    {}^3_6\mathcal{T} = {}^3_4\mathcal{T}\;{}^4_5\mathcal{T}\;{}^5_6\mathcal{T} = \begin{bmatrix}
+        c_4 c_5 c_6 - s_4 s_6 & -c_4 c_5 s_6 - s_4 c_6 & c_4 s_5 & 0 \\
+        s_5 c_6 & -s_5 s_6 & -c_5 & -d_4 \\
+        s_4 c_5 c_6 + c_4 s_6 & -s_4 c_5 s_6 + c_4 c_6 & s_4 s_5 & 0 \\
+        0 & 0 & 0 & 1
+    \end{bmatrix}.
+\end{equation}
+
+Lewą stronę równania \eqref{eq:wrist} stanowi iloczyn macierzy \eqref{eq:T30} i zadanej macierzy
+${}^0_6\mathcal{T}_d$. Wszystkie jej elementy są znane, ponieważ kąty $\theta_1$, $\theta_2$ i $\theta_3$ zostały
+już wyznaczone. Wprowadzając oznaczenia
+\begin{equation}
+    q_j = c_1 r_{1j} + s_1 r_{2j}, \quad j = 1, 2, 3, \qquad k = c_1 p_x + s_1 p_y - a_1,
+\end{equation}
+otrzymuje się
+\begin{equation}
+    {}^3_0\mathcal{T}\;{}^0_6\mathcal{T}_d = \begin{bmatrix}
+        W & \mathbf{w} \\
+        \mathbf{0}^T & 1
+    \end{bmatrix},
+    \label{eq:wrist_lhs}
+\end{equation}
+gdzie
+\begin{equation}
+    W = \begin{bmatrix}
+        -s_{23} q_1 + c_{23} r_{31} & -s_{23} q_2 + c_{23} r_{32} & -s_{23} q_3 + c_{23} r_{33} \\
+        -c_{23} q_1 - s_{23} r_{31} & -c_{23} q_2 - s_{23} r_{32} & -c_{23} q_3 - s_{23} r_{33} \\
+        s_1 r_{11} - c_1 r_{21} & s_1 r_{12} - c_1 r_{22} & s_1 r_{13} - c_1 r_{23}
+    \end{bmatrix},
+    \label{eq:wrist_W}
+\end{equation}
+\begin{equation}
+    \mathbf{w} = \begin{bmatrix}
+        -s_{23} k + c_{23} p_z - a_2 c_3 \\
+        -c_{23} k - s_{23} p_z + a_2 s_3 \\
+        s_1 p_x - c_1 p_y
+    \end{bmatrix}.
+\end{equation}
+Ostatnia kolumna nie zawiera informacji o kątach nadgarstka -- po prawej stronie jest ona stała
+i równa $[0 \;\, -d_4 \;\, 0]^T$, a równość $\mathbf{w} = [0 \;\, -d_4 \;\, 0]^T$ wynika z równań
+użytych do wyznaczenia $\theta_1$, $\theta_2$ i $\theta_3$. Kąty $\theta_4$, $\theta_5$ i $\theta_6$
+wyznacza się z porównania macierzy $W$ z częścią rotacyjną macierzy ${}^3_6\mathcal{T}$.
+
+Oznaczając elementy macierzy $W$ jako $w_{ij}$, porównanie części rotacyjnych obu stron równania
+\eqref{eq:wrist} daje
+\begin{equation}
+    \begin{bmatrix} w_{11} & w_{12} & w_{13} \\ w_{21} & w_{22} & w_{23} \\ w_{31} & w_{32} & w_{33} \end{bmatrix}
+    =
+    \begin{bmatrix}
+        c_4 c_5 c_6 - s_4 s_6 & -c_4 c_5 s_6 - s_4 c_6 & c_4 s_5 \\
+        s_5 c_6 & -s_5 s_6 & -c_5 \\
+        s_4 c_5 c_6 + c_4 s_6 & -s_4 c_5 s_6 + c_4 c_6 & s_4 s_5
+    \end{bmatrix}.
+    \label{eq:wrist_cmp}
+\end{equation}
+
+\paragraph{Kąt $\theta_5$.}
+Element $(2,3)$ zależy wyłącznie od $\theta_5$, skąd $c_5 = -w_{23}$. Sinus wyznacza się z elementów
+$(1,3)$ i $(3,3)$:
+\begin{equation}
+    c_4 s_5 = w_{13}, \qquad s_4 s_5 = w_{33}.
+    \label{eq:theta45}
+\end{equation}
+Po podniesieniu do kwadratu i dodaniu stronami $\theta_4$ zostaje wyeliminowane:
+$s_5^2 = w_{13}^2 + w_{33}^2$. Stąd
+\begin{equation}
+    \theta_5 = \operatorname{atan2}\left(\pm\sqrt{w_{13}^2 + w_{33}^2},\; -w_{23}\right).
+    \label{eq:theta5}
+\end{equation}
+Oba znaki dają poprawne rozwiązania. Wybrany znak $s_5$ należy zachować przy wyznaczaniu
+$\theta_4$ i $\theta_6$.
+
+\paragraph{Kąt $\theta_4$.}
+Dla $s_5 \neq 0$ równania \eqref{eq:theta45} stanowią zapis biegunowy punktu $(w_{13}, w_{33})$
+o promieniu $|s_5|$, więc
+\begin{equation}
+    \theta_4 = \operatorname{atan2}\left(\frac{w_{33}}{s_5},\; \frac{w_{13}}{s_5}\right)
+    = \begin{cases}
+        \operatorname{atan2}(w_{33},\; w_{13}) & \text{dla } s_5 > 0, \\
+        \operatorname{atan2}(-w_{33},\; -w_{13}) & \text{dla } s_5 < 0.
+    \end{cases}
+    \label{eq:theta4}
+\end{equation}
+
+\paragraph{Kąt $\theta_6$.}
+Elementy $(2,1)$ i $(2,2)$ zależą wyłącznie od $\theta_5$ i $\theta_6$: $s_5 c_6 = w_{21}$ oraz
+$-s_5 s_6 = w_{22}$. Analogicznie
+\begin{equation}
+    \theta_6 = \operatorname{atan2}\left(\frac{-w_{22}}{s_5},\; \frac{w_{21}}{s_5}\right)
+    = \begin{cases}
+        \operatorname{atan2}(-w_{22},\; w_{21}) & \text{dla } s_5 > 0, \\
+        \operatorname{atan2}(w_{22},\; -w_{21}) & \text{dla } s_5 < 0.
+    \end{cases}
+    \label{eq:theta6}
+\end{equation}
+
+\paragraph{Liczba rozwiązań.}
+Jeżeli $(\theta_4, \theta_5, \theta_6)$ jest rozwiązaniem, to rozwiązaniem jest również
+$(\theta_4 + \pi,\; -\theta_5,\; \theta_6 + \pi)$, ponieważ zmiana znaków $c_4$, $s_4$, $s_5$, $c_6$
+i $s_6$ nie zmienia żadnego elementu macierzy \eqref{eq:wrist_cmp}. Odpowiada to dwóm konfiguracjom
+nadgarstka. Wraz z dwoma rozwiązaniami dla $\theta_1$ i dwoma dla $\theta_2$ odwrotne zadanie
+kinematyki ma w ogólnym przypadku do ośmiu rozwiązań.
+
+\paragraph{Konfiguracja osobliwa.}
+Dla $s_5 = 0$ ($\theta_5 = 0$ lub $\theta_5 = \pi$) osie złączy 4 i 6 pokrywają się i wzory
+\eqref{eq:theta4} oraz \eqref{eq:theta6} tracą sens. Po podstawieniu $s_5 = 0$ do
+\eqref{eq:wrist_cmp} wyznaczyć można jedynie sumę lub różnicę kątów:
+\begin{align}
+    \theta_4 + \theta_6 &= \operatorname{atan2}(w_{31},\; w_{11}) && \text{dla } c_5 = 1, \\
+    \theta_4 - \theta_6 &= \operatorname{atan2}(-w_{31},\; -w_{11}) && \text{dla } c_5 = -1.
+\end{align}
+W takim przypadku przyjmuje się $\theta_4$ (np. równe bieżącej wartości) i wyznacza z powyższych
+zależności $\theta_6$.
